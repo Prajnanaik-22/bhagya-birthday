@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Bhagya | Made with Love by Prajna 💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="sky">
+    <div class="moon"></div>
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div id="particles"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="logo">Prajna & Bhagya ♡</div>
+    <div class="score">⭐ <span id="score">0</span> points</div>
+  </header>
+
+  <main>
+
+    <!-- WELCOME -->
+    <section class="section active" id="welcome">
+      <div class="sparkle">✦　♡　✧　♡　✦</div>
+      <p class="eyebrow">A little world made just for you</p>
+
+      <h1>Hiiiiii gurllllll<br><span>Welcomeeeee!</span></h1>
+
+      <div class="besties">
+        <div class="chibi girl-one">👧🏻<small>Prajna</small></div>
+        <div class="heart-between">💗</div>
+        <div class="chibi girl-two">👧🏽<small>Bhagya</small></div>
+      </div>
+
+      <p class="subtitle">
+        Nine years of friendship, a million memories<br>
+        and one very special birthday surprise.
+      </p>
+
+      <button class="main-btn" onclick="showSection('unlock')">
+        Open your surprise 💝
+      </button>
+
+      <p class="tiny">A little world made with lots of love.</p>
+    </section>
+
+
+    <!-- BIRTHDAY UNLOCK -->
+    <section class="section" id="unlock">
+      <div class="glass-card">
+        <div class="big-icon">🔐</div>
+        <h2>A little birthday secret!</h2>
+        <p>Only the birthday girl knows the magic date...</p>
+
+        <input id="birthdayDate" placeholder="DD/MM" maxlength="5">
+
+        <button class="main-btn" onclick="unlockBirthday()">
+          Unlock my surprise ✨
+        </button>
+
+        <p id="dateMessage" class="message"></p>
+      </div>
+    </section>
+
+
+    <!-- BIRTHDAY HOME -->
+    <section class="section" id="home">
+      <p class="eyebrow">Today is all about you</p>
+
+      <h1 class="birthday-title">
+        Happy Birthday,<br><span>Bhagya! 🎂</span>
+      </h1>
+
+      <p class="subtitle">My favourite human. My forever gurllll. 💗</p>
+
+      <div class="birthday-art">🎀 🧸 🎂 🦋</div>
+
+      <button class="main-btn" onclick="showSection('teddyReasons')">
+        Let's explore our world →
+      </button>
+    </section>
+
+
+    <!-- NINE TEDDY SCRATCH CARDS -->
+    <section class="section" id="teddyReasons">
+
+      <p class="eyebrow">A little surprise from Prajna</p>
+
+      <h2>9 Reasons Why You're Special to Me 🧸❤️</h2>
+
+      <p class="subtitle">
+        Hiiii gurllll! There are nine little teddy bears waiting for you.
+        Scratch each one and discover a reason! 🥹
+      </p>
+
+      <div class="teddy-scratch-grid">
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🧸</div>
+            <h3>1. Nine years of memories ❤️</h3>
+            <p>You have been part of my life for so long, and I'm grateful for every memory we've made.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🐻</div>
+            <h3>2. You understand me 💗</h3>
+            <p>I can be completely myself around you, without pretending or explaining everything.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🧸</div>
+            <h3>3. Your efforts 🌷</h3>
+            <p>You always find little ways to make our friendship special. I notice and appreciate them.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🐻</div>
+            <h3>4. Your support 🫂</h3>
+            <p>You stood beside me when I needed help. I'll always remember your kindness.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🧸</div>
+            <h3>5. You listen to me 😂</h3>
+            <p>Even when I repeat the same stories again and again, you still listen to me!</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🐻</div>
+            <h3>6. Your kindness 🥹</h3>
+            <p>You have such a beautiful heart. Never stop being the caring person you are.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🧸</div>
+            <h3>7. Your presence 💕</h3>
+            <p>Even an ordinary day feels special when I get to spend it with you.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🐻</div>
+            <h3>8. Your trust 💌</h3>
+            <p>I can share my little and big secrets with you. That comfort means everything.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+        <div class="scratch-card teddy-card">
+          <div class="teddy-reveal">
+            <div class="teddy-emoji">🧸</div>
+            <h3>9. Simply you ❤️</h3>
+            <p>I'm lucky to have you as my Bhagya. You are special just the way you are.</p>
+          </div>
+          <canvas class="scratch-cover"></canvas>
+        </div>
+
+      </div>
+
+      <div class="glass-card teddy-final-message">
+        <div class="big-icon">💗</div>
+        <h3>Nine reasons, a million more!</h3>
+        <p>
+          These are just nine reasons. I have a million more.
+          Thank you for being my person, My bestest!
+          Love you forever! ❤️
+        </p>
+      </div>
+
+      <button class="main-btn" onclick="showSection('story')">
+        Read our friendship story 💗
+      </button>
+
+    </section>
+
+
+    <!-- FRIENDSHIP STORY -->
+    <section class="section" id="story">
+
+      <p class="eyebrow">Chapter one: Us</p>
+      <h2>Our Story 💗</h2>
+
+      <div class="glass-card story-card">
+
+        <h3>Two girls. One friendship.<br>A million memories.</h3>
+<p>🌸 It all started in 8th standard. Little did we know that two ordinary schoolgirls would build such a beautiful friendship that would become one of the most special parts of our lives. 💗</p>
+
+<p>💕 From sharing every little update to endless conversations, silly jokes and countless memories, we slowly created our own little world. A world filled with moments that nobody else could understand the way we do. ✨</p>
+
+<p>📚 And Bhagyaaaa, do you remember our 12th standard study days? 😂 We literally passed because of those long study calls! One day before every exam, I would call you, and we would decide to study one subject together. Our only target was to get passing marks! 😂 We used to stay on calls for 3–4 hours, focusing on just enough to pass. Those study calls, our explanations, our confusion and our last-minute preparation... Waaaa, those days! I don't think we'll ever forget them. ❤️</p>
+
+<p>🍚 And our second-year Saturday tradition! Every Saturday, we would go out to eat egg rice. It became our little weekend routine. It wasn't anything fancy, but those simple Saturday moments are some of my favourite memories with you. 🥹</p>
+
+<p>😂 And how can I forget our 10th standard memories with Varsha, Dhanya, Bhoomi and us? Remember when we went to someone's reception, ate there and came back with return gift? 😂😂 I still laugh when I think about it! Who even does things like that? Our little gang had its own level of madness!</p>
+
+<p>🍽️ And the Matra Mandali function! We literally stole food and ate it! 😂😂 Bhagya, those small mischievous moments were so funny. We probably didn't realise then that one day these silly incidents would become memories we'd love talking about.</p>
+
+<p>🧥 And our LAST DAY of 10th standard! Do you remember writing "Gang Star 1, Gang Star 2, Gang Star 3" on our jackets? 🥹❤️ I wonder if you still remember that moment. Those jackets, those silly ideas and the happiness of being together... I wish we could go back and experience that day once again.</p>
+
+<p>📸 We have so many more memories together — our Chowti day, covering one full round of Kumta, our Shivamogga KSRTC night journey and our Thursday visits to Rayara Matha. Every little adventure has become a beautiful part of our story. 💗</p>
+
+<p>🤗 I'll never forget how you came all the way to my house to help me prepare for my exam. That moment meant more to me than you probably know. It showed me that your care is not just in words but also in the little things you do. ❤️</p>
+
+<p>🌷 One thing I genuinely admire about you is your kindness. The way you listen, the way you care, the way you make people feel important and the effort you put into the people you love. You may not even realise how much your little actions mean to others, but I notice them. And I'm grateful for every single one. 💞</p>
+
+<p>🥺 You have become someone so important in my life. Someone I can share my random stories with, someone who listens without making me feel silly and someone whose presence makes ordinary days special. I may not express it every day, but your friendship means more to me than I can explain. 🫶</p>
+
+<p>🎁 Thank you for all the beautiful surprises, for remembering little things, for making efforts even when I don't text first and for being there in your own special way. I hope you know how much I appreciate you. ❤️</p>
+
+<p>🌟 And Bhagya, I want you to know how proud I am of you. Seeing you receive your first salary makes me genuinely happy. It's not just about the money; it's about seeing you take another step forward in life. You deserve to feel proud of yourself. Keep growing, keep believing in yourself and never stop chasing your dreams. I'll always be cheering for you. 🥹💗</p>
+
+<p>🌸 Nine years of friendship, countless memories, endless laughter and so many more stories left to create. From our school days to college days, from study calls to Saturday egg rice, from silly adventures to unforgettable journeys — we've collected so many beautiful memories together. ♾️</p>
+
+<p>💌 And our future memories are waiting too! I hope that even in 2036, we'll sit together, open our letter, read this story, look at our old pictures and laugh about how crazy we were. I hope we'll have a million more memories to talk about by then. 🥹</p>
+
+<p>❤️ No matter where life takes us, I hope you never forget that you have someone who is genuinely happy for you, proud of you and grateful to have you in her life.</p>
+
+<p>🫂 Thank you for being you. Thank you for being my friend. And thank you for making these nine years so special.</p>
+
+<p>💗 Bhagyaaaa, our future memories are going to be just as beautiful as our old ones. I hope our story continues for a lifetime. Waaaa, I wish we could relive all those days once again! 🥹❤️</p>
+
+<p style="text-align:center;">
+  <strong>Forever grateful for you. ❤️</strong>
+</p>
+
+        <p style="text-align:center;">
+          With lots of love,<br>
+          <strong>Your Prajna 🥹💕</strong>
+        </p>
+
+        <h3>Forever my bestie, Bhagya. 🥹💗</h3>
+
+      </div>
+
+      <button class="main-btn" onclick="showSection('jokes')">
+        Our crazy language 😂
+      </button>
+
+    </section>
+
+
+    <!-- INSIDE JOKES -->
+    <section class="section" id="jokes">
+
+      <p class="eyebrow">Nobody understands us!</p>
+      <h2>Your secret dictionary 🤭</h2>
+
+      <div class="joke-list">
+        <div>Kadigaaa 💬</div>
+        <div>Suddi hele 👀</div>
+        <div>Enta gottade 😂</div>
+        <div>Hii gurlll 💗</div>
+        <div>Bejar happee 🥹</div>
+      </div>
+
+      <p class="subtitle">Your language. Our madness. Our friendship.</p>
+
+      <button class="main-btn" onclick="showSection('games')">
+        Enter the game world 🎮
+      </button>
+
+    </section>
+
+
+    <!-- GAMES -->
+    <section class="section" id="games">
+
+      <p class="eyebrow">Friendship adventure</p>
+      <h2>Let's play, birthday girl! 🎮</h2>
+
+      <p class="subtitle">
+        Complete games, collect points and unlock memories.
+      </p>
+
+      <div class="level-line">
+        Level: <span id="level">1</span> ·
+        <span id="levelName">Bestie Beginner</span>
+      </div>
+
+      <div class="game-grid">
+
+        <button class="game-card" onclick="startCatch()">
+          💗<b>Catch the Hearts</b>
+          <small>Catch as many as you can!</small>
+        </button>
+
+        <button class="game-card" onclick="spinWheel()">
+          🎡<b>Crazy Wheel</b>
+          <small>Spin for a challenge!</small>
+        </button>
+
+        <button class="game-card" onclick="startMemory()">
+          🃏<b>Memory Match</b>
+          <small>Find matching pairs.</small>
+        </button>
+
+        <button class="game-card" onclick="startQuiz()">
+          😂<b>Bestie Quiz</b>
+          <small>How well do you know us?</small>
+        </button>
+
+        <button class="game-card" onclick="startTreasure()">
+          🗺️<b>Treasure Hunt</b>
+          <small>Solve our friendship clue.</small>
+        </button>
+
+        <button class="game-card" onclick="showSection('cake')">
+          🎂<b>Cake Mission</b>
+          <small>Go to the birthday cake!</small>
+        </button>
+
+      </div>
+
+      <div class="game-panel hidden" id="gamePanel">
+        <button class="close-btn" onclick="closeGame()">✕</button>
+        <div id="gameContent"></div>
+      </div>
+
+      <button class="main-btn" onclick="showSection('surprises')">
+        Unlock birthday surprises 🎁
+      </button>
+
+    </section>
+
+
+    <!-- LETTERS AND SURPRISES -->
+    <section class="section" id="surprises">
+
+      <p class="eyebrow">A little something from me</p>
+      <h2>Choose your surprise 🎁</h2>
+
+      <div class="gift-grid">
+
+        <button class="gift-card" onclick="openLetter('happy')">
+          🌞<b>Open when happy</b>
+        </button>
+
+        <button class="gift-card" onclick="openLetter('sad')">
+          💌<b>Open when sad</b>
+        </button>
+
+        <button class="gift-card" onclick="openLetter('miss')">
+          💕<b>Open when you miss me</b>
+        </button>
+
+        <button class="gift-card" onclick="openLetter('laugh')">
+          😂<b>Open when you need a laugh</b>
+        </button>
+
+      </div>
+
+      <div class="glass-card hidden" id="letterBox">
+        <div class="big-icon">💌</div>
+        <h2 id="letterHeading">A little letter for you</h2>
+        <p id="letterText" class="letter-text"></p>
+      </div>
+
+
+      <!-- MEMORY JAR AND SECRET BOX CENTRED TOGETHER -->
+      <div class="surprise-center-stack">
+
+        <div class="memory-jar">
+          <div class="jar">🫙</div>
+          <h3>Our memory jar</h3>
+          <p id="memoryText">Tap to pick a memory!</p>
+          <button class="soft-btn" onclick="randomMemory()">
+            Pick a memory ✨
+          </button>
+        </div>
+
+       <div class="fortune-box">
+  <div class="fortune-title">🥠 A little message for you</div>
+  <p>Bhagyaaaa, there's something I want you to remember...</p>
+
+  <button class="fortune-cookie" id="fortuneCookie"
+          onclick="openFortuneCookie()" aria-label="Open your fortune cookie">
+    🥠
+  </button>
+
+  <p class="fortune-hint" id="fortuneHint">
+    Tap your cookie to reveal your message 💗
+  </p>
+
+  <div class="fortune-message hidden" id="fortuneMessage">
+    <h3>Dear Bhagyaaaa, 🥹❤️</h3>
+
+    <p>
+      First of all, always remember that you are a strong girl.
+      No matter what happens in life, never underestimate yourself.
+      You are capable of handling so much more than you think.
+    </p>
+
+    <p>
+      And one thinggg... if you ever feel like sharing something,
+      please don't wait for me to text first. Just message me.
+      If you feel low, lonely, confused or simply want someone to listen,
+      I'm always here. You don't need a reason or a special occasion
+      to talk to me.
+    </p>
+
+    <p>
+      And Bhagyaaaa, remember one thing? Your notification sound is
+      different from everyone else's for me. 😂❤️
+      Whenever I hear it, I already know it's you!
+    </p>
+
+    <p>
+      So never hesitate to text or call me, okay?
+      I'll be there to listen to your happy stories, sad stories,
+      random updates and even your endless gossip.
+    </p>
+
+    <h3>I'll be there, pakkaaa! 🫂💗</h3>
+    <p>love from my side ! My strong gurlll!!!! ♾️</p>
+  </div>
+</div>
+
+      </div>
+
+      <button class="main-btn" onclick="showSection('cake')">
+        Time for cake! 🎂
+      </button>
+
+    </section>
+
+
+    <!-- BIRTHDAY CAKE -->
+    <section class="section" id="cake">
+
+      <p class="eyebrow">The birthday moment</p>
+      <h2>Something special is waiting, Bhagya! 🎁</h2>
+
+      <div id="cakeGiftStage" class="cake-gift-stage">
+
+        <div class="gift-box" aria-hidden="true">
+          <div class="gift-lid"></div>
+          <div class="gift-ribbon-vertical"></div>
+          <div class="gift-ribbon-horizontal"></div>
+          <div class="gift-bow">🎀</div>
+        </div>
+
+        <p class="subtitle">
+          A little gift, wrapped with nine years of love.
+        </p>
+
+        <button class="main-btn" id="openCakeGift" onclick="openCakeGift()">
+          ✂️ Cut the ribbon & open your gift
+        </button>
+
+      </div>
+
+
+      <div id="cakeRevealStage" class="cake-reveal-stage hidden">
+
+        <div class="birthday-burst" id="birthdayBurst">
+          🎉 🎊 ✨ 🎉 🎊
+        </div>
+
+        <h2 class="birthday-cake-title">
+          HAPPY BIRTHDAY, BHAGYA! 💗
+        </h2>
+
+        <div class="cake-scene" id="cakeScene">
+
+          <div class="cake-candles" id="cakeCandles" aria-label="Three birthday candles">
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+          </div>
+
+          <div class="birthday-cake-art" id="birthdayCakeArt">
+            <div class="cake-top"></div>
+
+            <div class="cake-body">
+              <span>💗</span>
+              <span>HAPPY BDAY</span>
+              <span>💗</span>
+            </div>
+
+            <div class="cake-plate"></div>
+          </div>
+
+        </div>
+
+        <p class="subtitle">Make your biggest wish, gurllll! 🥹</p>
+
+        <div id="countdown" aria-live="polite">Ready?</div>
+
+        <button class="main-btn" id="countdownButton" onclick="startCake()">
+          Start the birthday countdown 🎂
+        </button>
+
+        <p id="cakeMessage" class="message" aria-live="polite">
+          Your candles are waiting...
+        </p>
+
+        <div id="applauseMessage" class="applause-message hidden">
+          👏👏 YAYYYYY BHAGYA! 👏👏
+        </div>
+
+        <div id="cakeCutStage" class="cake-cut-stage hidden">
+
+          <h3>Now let's cut your birthday cake! 🔪</h3>
+          <p>Drag the knife from left to right across the cake.</p>
+
+          <div class="cutting-board" id="cuttingBoard">
+
+            <div class="cut-cake" id="cutCake">
+              <div class="cut-cake-top"></div>
+              <div class="cut-cake-front">🍓 &nbsp;💗&nbsp; 🍓</div>
+              <div class="cake-slice" id="cakeSlice">🍰</div>
+            </div>
+
+            <div class="cake-knife" id="cakeKnife" role="button" tabindex="0" aria-label="Drag knife across the cake">
+              🔪<small>DRAG ME</small>
+            </div>
+
+          </div>
+
+          <p id="cutMessage" class="message">
+            Come on, chef Bhagya! Make one smooth cut. 💗
+          </p>
+
+        </div>
+
+      </div>
+
+      <div id="cakeConfetti" class="cake-confetti-layer" aria-hidden="true"></div>
+
+      <button class="main-btn cake-final-btn" onclick="showSection('final')">
+        One last surprise 💝
+      </button>
+
+    </section>
+
+
+    <!-- FINAL LETTER -->
+    <section class="section" id="final">
+
+      <div class="confetti">🎉 ✨ 🎊 💗 🎉</div>
+
+      <p class="eyebrow">A letter from my heart</p>
+      <h1>Bestie Champion!</h1>
+
+      <div class="certificate">
+
+        <p>OFFICIAL CERTIFICATE</p>
+        <h2>🏆 Bestie Champion 🏆</h2>
+        <h3>Presented to Bhagya</h3>
+
+        <p>
+          For being the funniest, sweetest and most irreplaceable best friend.
+        </p>
+
+        <p>
+          For 9 years of laughter, love and unforgettable memories.
+        </p>
+
+        <h2>Forever & Always 💗</h2>
+        <p>Signed with love,<br><b>Prajna</b></p>
+
+      </div>
+
+
+      <div class="glass-card final-letter">
+
+        <h2>Dear Bhagya, 🥹💗</h2>
+
+        <p>💗 If someone asked me what makes a friendship special, I don't think I would have one perfect answer. But if I had to explain it, I would probably tell them about you.</p>
+
+        <p>🌸 Sometimes I wonder how two girls who met in 8th standard ended up creating so many memories together. We didn't plan any of this. We just became friends, shared our days, laughed at silly things, and slowly became an important part of each other's lives.</p>
+
+        <p>🥹 Bhagya, one thing I want you to know is that your presence in my life matters more than you realise. You have such a kind heart. The way you care about people, remember little things, listen patiently and make efforts for the people you love is something I genuinely admire.</p>
+
+        <p>💕 I hope you never change that beautiful part of yourself just because the world isn't always kind. Your kindness is your strength. Never let anyone make you feel that having a soft heart is a weakness.</p>
+
+        <p>🌷 I am proud of you, not just for your achievements but also for the person you are becoming. Your first salary, your little achievements and every step you take towards your dreams make me genuinely happy. I hope you celebrate yourself as much as you deserve.</p>
+
+        <p>🫂 I wish I could show you how I see you sometimes. You deserve happiness, good opportunities, genuine people and all the love you keep giving to others. Never doubt your worth, gurllll.</p>
+
+        <p>✨ If I could keep one thing from these nine years forever, it would be the feeling of having someone with whom I can be completely myself. No explanations, no pretending, just us being us.</p>
+
+        <p>💌 I don't want our friendship to be limited to school memories or old photographs. I want to know about your future, celebrate your achievements, listen to your new stories and be there for all the little and big moments still waiting for you.</p>
+
+        <p>🥹 And when 2036 comes, I hope we are still sitting together, looking back at this little website and smiling at the two girls who had no idea how many memories life had planned for them.</p>
+
+        <p>❤️ Thank you for being one of the most beautiful chapters of my life. I may not always find the right words to tell you this, but I am genuinely grateful for you.</p>
+
+        <p>♾️ Here's to everything we've been, everything we are, and everything we are yet to become.</p>
+
+        <p style="text-align:center;">
+          <strong>Some people make life beautiful just by being in it. You are one of those people, Bhagya. 💗</strong>
+        </p>
+
+        <p style="text-align:center;">
+          Always cheering for you,<br>
+          <strong>Your so called friend Prajna 🫶</strong>
+        </p>
+
+        <p>Bhagya, you are not just a friend in my life. You are a part of so many of my favourite memories. I'm truly grateful that our paths crossed.</p>
+
+        <h3>Happy Birthday, my gurllll! 🎂💗</h3>
+        <h2>Happyyyyy happyyy birthdayyyyy MY BESTIEEE ♡</h2>
+
+        <p>With all my love,<br><b>Your So called friend Prajna 🥹</b></p>
+
+      </div>
+
+
+      <div class="final-footer">
+
+        <div class="footer-hearts">♡ ✨ 💗 ✨ ♡</div>
+        <p>A little world, created with lots of love</p>
+        <h2>Made with ♡ by your so called friend Prajna</h2>
+        <h3>Especially for my Bhagyaaaaa 🥹</h3>
+        <p>9 years of friendship · Forever to go</p>
+        <div class="footer-hearts">🦋 🌷 🎀 🌷 🦋</div>
+
+      </div>
+
+      <button class="soft-btn" onclick="showSection('welcome')">
+        Replay our little world ↻
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Our friendship, written in stars ♡
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

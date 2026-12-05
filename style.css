@@ -1,0 +1,1466 @@
+
+/* =====================================
+   BIRTHDAY WEBSITE - PRAJNA & BHAGYA
+   ===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ff8fbd;
+  --deep: #a65a91;
+  --lavender: #c6a9ff;
+  --cream: #fff8f5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Comfortaa', sans-serif;
+  color: #744b71;
+  text-align: center;
+  overflow-x: hidden;
+  background: linear-gradient(-45deg, #ffe0ed, #eee2ff, #fff0df, #dff7f4);
+  background-size: 400% 400%;
+  animation: dreamySky 18s ease infinite;
+}
+
+@keyframes dreamySky {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- BACKGROUND ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.moon {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  top: 12%;
+  right: 12%;
+  border-radius: 50%;
+  background: #fff8ce;
+  box-shadow: 0 0 50px #fff5bb;
+  animation: moonFloat 5s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 48px;
+  background: rgba(255,255,255,.58);
+  border-radius: 50px;
+  filter: blur(1px);
+  animation: cloudMove 30s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 75px;
+  height: 75px;
+  left: 30px;
+  bottom: 10px;
+}
+
+.cloud::after {
+  width: 90px;
+  height: 90px;
+  right: 25px;
+  bottom: 5px;
+}
+
+.cloud-one {
+  top: 22%;
+  left: -220px;
+}
+
+.cloud-two {
+  top: 67%;
+  left: -250px;
+  animation-delay: -14s;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(120vw); }
+}
+
+@keyframes moonFloat {
+  50% { transform: translateY(-15px); }
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: .8;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- HEADER ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 20px;
+  color: #a75b96;
+}
+
+.score {
+  background: #ffffffa8;
+  border: 1px solid white;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+/* ---------- SECTIONS ---------- */
+
+.section {
+  display: none;
+  min-height: 78vh;
+  padding: 55px 7% 75px;
+  animation: sectionIn .8s ease both;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes sectionIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- TEXT ---------- */
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.25;
+  margin: 18px 0;
+  color: #a45d94;
+}
+
+h1 span,
+.birthday-title span {
+  color: #f276ad;
+  font-family: 'Pacifico', cursive;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  margin: 15px 0 22px;
+  color: #a45d94;
+}
+
+h3 {
+  margin: 12px 0;
+}
+
+p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #b17eae;
+}
+
+.subtitle {
+  font-size: 15px;
+  margin: 22px auto;
+}
+
+.sparkle {
+  font-size: 24px;
+  color: #e9a5c9;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  to {
+    opacity: .3;
+    transform: scale(.95);
+  }
+}
+
+/* ---------- BESTIE CHARACTERS ---------- */
+
+.besties {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 32px auto;
+}
+
+.chibi {
+  width: 120px;
+  height: 120px;
+  border-radius: 40% 45% 40% 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff9c;
+  border: 3px solid #fff;
+  box-shadow: 0 12px 35px #bd83bc55;
+  font-size: 55px;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.chibi small {
+  font-size: 12px;
+  font-weight: bold;
+  color: #a45d94;
+}
+
+.girl-two {
+  animation-delay: .7s;
+}
+
+.heart-between {
+  font-size: 32px;
+  animation: heartbeat 1s infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-13px) rotate(3deg);
+  }
+}
+
+@keyframes heartbeat {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* ---------- BUTTONS ---------- */
+
+.main-btn,
+.soft-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  border-radius: 35px;
+  padding: 15px 25px;
+  margin: 12px 6px;
+  transition: .3s;
+}
+
+.main-btn {
+  color: white;
+  background: linear-gradient(100deg, #f47eb2, #b78ae9);
+  box-shadow: 0 9px 25px #c17bb655;
+}
+
+.soft-btn {
+  color: #a45d94;
+  background: #fff;
+  border: 1px solid #f4c5e1;
+}
+
+.main-btn:hover,
+.soft-btn:hover,
+.game-card:hover,
+.gift-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 25px #ad7bb944;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+.tiny {
+  font-size: 11px;
+  color: #aa8baa;
+}
+
+/* ---------- GLASS CARDS ---------- */
+
+.glass-card {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 30px;
+  border-radius: 28px;
+  background: #ffffffa6;
+  border: 1px solid #ffffff;
+  box-shadow: 0 15px 45px #aa82ad30;
+  backdrop-filter: blur(12px);
+}
+
+input#birthdayDate {
+  display: block;
+  width: min(270px, 100%);
+  margin: 22px auto;
+  padding: 15px;
+  text-align: center;
+  border: 2px solid #f2b5d6;
+  border-radius: 18px;
+  font: inherit;
+  outline: none;
+  background: #fff;
+  color: #8e5485;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.message {
+  color: #b05a91;
+  font-weight: bold;
+}
+
+.big-icon {
+  font-size: 55px;
+}
+
+/* ---------- PHOTO GALLERY ---------- */
+
+.photo-gallery {
+  max-width: 1000px;
+  margin: 35px auto;
+}
+
+.photo-gallery-intro {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.memory-card {
+  position: relative;
+  min-width: 0;
+  padding: 15px;
+  background: #ffffffd9;
+  border: 2px solid white;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px #a45d9422;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.memory-card:hover {
+  transform: translateY(-7px) rotate(-1deg);
+  box-shadow: 0 18px 35px #a45d9433;
+}
+
+.memory-card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Polaroid */
+
+.memory-card.polaroid {
+  padding: 14px 14px 42px;
+  transform: rotate(-2deg);
+  border-radius: 5px;
+}
+
+.memory-card.polaroid img {
+  border: 5px solid white;
+}
+
+.memory-card.polaroid .memory-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  font-family: 'Pacifico', cursive;
+  color: #a45d94;
+  font-size: 17px;
+}
+
+/* Envelope */
+
+.memory-card.envelope {
+  background: linear-gradient(145deg, #fff0f7, #f2e8ff);
+  border: 2px dashed #e5a3c9;
+}
+
+.memory-card.envelope img {
+  border-radius: 15px;
+  border: 5px solid white;
+}
+
+.memory-card.envelope .memory-caption {
+  padding: 12px 5px 2px;
+  font-family: 'Pacifico', cursive;
+  color: #a45d94;
+}
+
+/* Photo booth */
+
+.memory-card.photobooth {
+  background: #fff5e9;
+  border: 3px solid #f4c5a9;
+}
+
+.memory-card.photobooth img {
+  border: 5px solid white;
+  border-radius: 5px;
+  filter: saturate(1.08);
+}
+
+.memory-card.photobooth .memory-caption {
+  margin-top: 12px;
+  color: #b56d76;
+  font-weight: bold;
+}
+
+/* Forever frame */
+
+.memory-card.forever {
+  background: linear-gradient(145deg, #fff0f5, #f1eaff);
+  border: 2px solid #e8c2e8;
+  border-radius: 30px 30px 12px 12px;
+}
+
+.memory-card.forever::before {
+  content: "♡";
+  display: block;
+  font-size: 28px;
+  color: #e77eae;
+  margin-bottom: 5px;
+}
+
+.memory-card.forever img {
+  border: 6px solid white;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px #a45d9422;
+}
+
+.memory-card.forever .memory-caption {
+  padding: 12px 5px 3px;
+  font-family: 'Pacifico', cursive;
+  color: #a45d94;
+}
+
+.memory-caption {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- OLD GALLERY SUPPORT ---------- */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 18px;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.photo-frame {
+  position: relative;
+  height: 190px;
+  border: 3px dashed #e9a7cf;
+  background: #ffffff9c;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.photo-frame:hover {
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.photo-frame input {
+  display: none;
+}
+
+.photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 17px;
+}
+
+.photo-frame span {
+  font-size: 13px;
+  font-weight: bold;
+  color: #a45d94;
+  padding: 10px;
+}
+
+/* ---------- STORY ---------- */
+
+.story-card {
+  text-align: left;
+}
+
+.story-card h3 {
+  text-align: center;
+  color: #e879ae;
+}
+
+.story-card p {
+  border-left: 3px solid #edb2d5;
+  padding-left: 14px;
+}
+
+/* ---------- JOKES, GAMES AND GIFTS ---------- */
+
+.joke-list,
+.game-grid,
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  max-width: 750px;
+  margin: 30px auto;
+}
+
+.joke-list div,
+.game-card,
+.gift-card {
+  background: #ffffffb8;
+  border: 1px solid white;
+  border-radius: 22px;
+  padding: 23px 12px;
+  color: #a45d94;
+  box-shadow: 0 8px 25px #bd8dbb22;
+}
+
+.joke-list div {
+  font-weight: bold;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.joke-list div:nth-child(even) {
+  animation-delay: .8s;
+}
+
+.game-card,
+.gift-card {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 27px;
+  transition: .3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-card b,
+.gift-card b {
+  font-size: 14px;
+}
+
+.game-card small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------- LEVEL ---------- */
+
+.level-line {
+  display: inline-block;
+  background: #ffffffad;
+  border-radius: 30px;
+  padding: 12px 20px;
+  margin: 12px;
+  font-weight: bold;
+}
+
+/* ---------- GAME PANEL ---------- */
+
+.game-panel {
+  position: relative;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 35px 20px;
+  background: #fffafee8;
+  border: 2px solid white;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px #ad7bb944;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: #fce0ee;
+  border-radius: 50%;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+
+/* ---------- CATCH HEARTS ---------- */
+
+.play-area {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#ffe0ef,#e8dfff);
+  margin: 18px 0;
+}
+
+.target-heart {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* ---------- QUIZ ---------- */
+
+.choice-btn {
+  border: 1px solid #efc1dd;
+  border-radius: 18px;
+  background: white;
+  color: #925b8c;
+  padding: 12px;
+  margin: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.choice-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+/* ---------- MEMORY MATCH ---------- */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 350px;
+  margin: 20px auto;
+}
+
+.memory-tile {
+  min-height: 65px;
+  border: 0;
+  border-radius: 14px;
+  background: #f5d7ed;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.memory-tile.matched {
+  background: #d7f2e9;
+}
+
+/* ---------- MEMORY JAR ---------- */
+
+.memory-jar,
+.scratch-card {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #ffffff9e;
+  border-radius: 25px;
+  border: 1px solid white;
+}
+
+.jar {
+  font-size: 60px;
+  animation: bob 3s infinite;
+}
+
+/* ---------- LETTERS ---------- */
+
+.letter-text {
+  white-space: pre-line;
+  text-align: left;
+  line-height: 2;
+}
+
+/* ---------- CAKE ---------- */
+
+.cake {
+  font-size: 115px;
+  animation: bob 2s infinite;
+}
+
+#countdown {
+  font-size: 55px;
+  color: #ec78ac;
+  font-weight: bold;
+  margin: 15px;
+  min-height: 65px;
+}
+
+/* ---------- CERTIFICATE ---------- */
+
+.certificate {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 35px;
+  border: 7px double #e7a4ca;
+  border-radius: 15px;
+  background: #fffaf0;
+  box-shadow: 0 10px 30px #a77c9c44;
+}
+
+.certificate h2 {
+  font-family: 'Pacifico', cursive;
+}
+
+.certificate p:first-child {
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+/* ---------- FINAL LETTER ---------- */
+
+.final-letter {
+  text-align: left;
+  line-height: 1.9;
+}
+
+.final-letter h2,
+.final-letter h3 {
+  text-align: center;
+}
+
+.final-letter p {
+  margin: 20px 0;
+  line-height: 2;
+}
+
+/* ---------- FINAL FOOTER ---------- */
+
+.final-footer {
+  padding: 45px 15px;
+  margin: 35px auto;
+  max-width: 750px;
+  background: linear-gradient(135deg,#f9d8ebaa,#e8dcffbb);
+  border: 1px solid white;
+  border-radius: 28px;
+  color: #a45d94;
+  animation: footerGlow 4s ease-in-out infinite alternate;
+}
+
+.final-footer h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.final-footer h3 {
+  color: #ed78ad;
+}
+
+.footer-hearts {
+  font-size: 23px;
+  margin: 12px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes footerGlow {
+  from { box-shadow: 0 -5px 20px #f5c6e4; }
+  to { box-shadow: 0 -5px 45px #cbb5f5; }
+}
+
+.confetti {
+  font-size: 30px;
+  animation: twinkle 1s infinite alternate;
+}
+
+.site-footer {
+  padding: 22px;
+  color: #a77c9c;
+  font-size: 12px;
+}
+
+/* =====================================
+   SPECIAL BIRTHDAY CAKE EXPERIENCE
+   ===================================== */
+
+.cake-gift-stage,
+.cake-reveal-stage {
+  max-width: 720px;
+  margin: 25px auto;
+}
+
+.gift-box {
+  position: relative;
+  width: 190px;
+  height: 150px;
+  margin: 45px auto 18px;
+  background: linear-gradient(135deg,#ff9fc8,#e66da9);
+  border: 5px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px #b76b9b55;
+}
+
+.gift-lid {
+  position: absolute;
+  width: 215px;
+  height: 35px;
+  left: -17px;
+  top: -24px;
+  border: 4px solid white;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#ffc1dc,#f27db2);
+  transform-origin: 15% 100%;
+  transition: transform .8s ease;
+  z-index: 2;
+}
+
+.gift-ribbon-vertical {
+  position: absolute;
+  left: 75px;
+  top: 0;
+  width: 32px;
+  height: 100%;
+  background: #fff0a8;
+}
+
+.gift-ribbon-horizontal {
+  position: absolute;
+  left: 0;
+  top: 48px;
+  width: 100%;
+  height: 27px;
+  background: #fff0a8;
+}
+
+.gift-bow {
+  position: absolute;
+  z-index: 3;
+  top: -58px;
+  left: 67px;
+  font-size: 55px;
+}
+
+.gift-box.opened .gift-lid {
+  transform: translate(-25px,-55px) rotate(-28deg);
+}
+
+.gift-box.opened {
+  animation: giftPop .6s ease;
+}
+
+@keyframes giftPop {
+  50% { transform: scale(1.08); }
+}
+
+.birthday-burst {
+  font-size: clamp(24px,5vw,42px);
+  letter-spacing: 5px;
+  animation: burstPulse .8s ease-in-out infinite alternate;
+}
+
+@keyframes burstPulse {
+  to { transform: scale(1.08); }
+}
+
+.birthday-cake-title {
+  font-family: 'Pacifico', cursive;
+  color: #ed75ac;
+}
+
+.cake-scene {
+  width: min(360px,90vw);
+  height: 250px;
+  margin: 12px auto;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.birthday-cake-art {
+  position: relative;
+  width: 260px;
+  height: 145px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 12px 8px #a45d9430);
+}
+
+.cake-body {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  height: 112px;
+  border-radius: 18px 18px 25px 25px;
+  background: linear-gradient(90deg,#f7a6c8,#ffe0ec 48%,#ef9fc5);
+  border: 5px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: #b64f87;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: inset 0 -13px #d879a8;
+}
+
+.cake-top {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff0f5;
+  border: 5px solid #fff;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 0;
+  left: -20px;
+  width: 300px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(#fff,#e8c8e1);
+  border: 2px solid white;
+}
+
+.cake-candles {
+  position: absolute;
+  z-index: 3;
+  top: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+}
+
+.candle {
+  width: 13px;
+  height: 48px;
+  border-radius: 5px 5px 2px 2px;
+  background: repeating-linear-gradient(135deg,#fff 0 5px,#f28bb8 5px 10px);
+  border: 1px solid #e77eae;
+  position: relative;
+}
+
+.flame {
+  position: absolute;
+  width: 14px;
+  height: 20px;
+  left: -2px;
+  top: -22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 65%,#fff8b5 0 20%,#ffb52e 45%,#ff713d 75%);
+  box-shadow: 0 0 15px #ffb52e;
+  animation: flameDance .25s infinite alternate;
+}
+
+@keyframes flameDance {
+  to { transform: rotate(55deg) scale(.88); }
+}
+
+.candle.blown .flame {
+  display: none;
+}
+
+.applause-message {
+  font-size: clamp(20px,4vw,30px);
+  color: #df609d;
+  font-weight: bold;
+  animation: applause .35s infinite alternate;
+}
+
+@keyframes applause {
+  to { transform: scale(1.06) rotate(-1deg); }
+}
+
+.cake-cut-stage {
+  max-width: 650px;
+  margin: 35px auto 10px;
+  padding: 22px;
+  border: 2px solid #fff;
+  border-radius: 25px;
+  background: #ffffffa8;
+}
+
+.cutting-board {
+  position: relative;
+  height: 245px;
+  max-width: 520px;
+  margin: 20px auto;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#ffe8f2,#f0e5ff);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.cut-cake {
+  position: absolute;
+  left: 50%;
+  top: 45px;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 155px;
+  transition: transform .7s ease;
+}
+
+.cut-cake-top {
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(#fff3f8,#f4b3d1);
+  border: 5px solid white;
+}
+
+.cut-cake-front {
+  height: 105px;
+  margin-top: -7px;
+  border-radius: 0 0 20px 20px;
+  background: repeating-linear-gradient(0deg,#f5b5d1 0 25px,#fff0f5 25px 48px);
+  border: 5px solid white;
+  color: #bd5f91;
+  font-size: 25px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.cake-slice {
+  position: absolute;
+  right: -5px;
+  top: 48px;
+  font-size: 55px;
+  opacity: 0;
+  transform: translate(0,0) rotate(0);
+  transition: all .8s ease;
+}
+
+.cut-cake.sliced .cake-slice {
+  opacity: 1;
+  transform: translate(75px,-18px) rotate(18deg);
+}
+
+.cut-cake.sliced {
+  transform: translateX(calc(-50% - 15px));
+}
+
+.cake-knife {
+  position: absolute;
+  z-index: 4;
+  left: 12px;
+  top: 15px;
+  width: 95px;
+  height: 65px;
+  border-radius: 15px;
+  background: #ffffffdd;
+  box-shadow: 0 5px 15px #9e6a9c44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 36px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.cake-knife:active {
+  cursor: grabbing;
+}
+
+.cake-knife small {
+  font-size: 8px;
+  font-weight: bold;
+  color: #a45d94;
+}
+
+.cake-confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.cake-confetti-piece {
+  position: absolute;
+  top: -30px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.cake-final-btn {
+  margin-top: 24px;
+}
+
+/* =====================================
+   NINE TEDDY SCRATCH CARDS
+   ===================================== */
+
+.scratch-section {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.scratch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 750px;
+  margin: 25px auto;
+}
+
+.scratch-card {
+  position: relative;
+  min-width: 0;
+  min-height: 230px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 18px #a45d9422;
+  border: 2px solid white;
+}
+
+/* Revealed teddy bears and message */
+
+.teddy-reveal {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(145deg,#fff0f7,#f2e8ff);
+  border-radius: 14px;
+  padding: 12px 8px;
+}
+
+.teddy-row {
+  font-size: clamp(23px, 5vw, 34px);
+  letter-spacing: 3px;
+  line-height: 1.5;
+}
+
+.teddy-reveal p {
+  color: #a34d7c;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin: 5px 0;
+  padding: 0;
+}
+
+/* Scratch canvas */
+
+.scratch-cover {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 16px;
+}
+
+/* ---------- RESPONSIVE MOBILE DESIGN ---------- */
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .section {
+    padding: 45px 5% 60px;
+  }
+
+  .chibi {
+    width: 95px;
+    height: 105px;
+    font-size: 43px;
+  }
+
+  .besties {
+    gap: 12px;
+  }
+
+  .photo-frame {
+    height: 150px;
+  }
+
+  .memory-gallery {
+    gap: 15px;
+  }
+
+  .memory-card {
+    padding: 10px;
+  }
+
+  .memory-card img {
+    height: 160px;
+  }
+
+  .memory-card.polaroid {
+    padding: 10px 10px 35px;
+  }
+
+  .memory-card.polaroid .memory-caption {
+    font-size: 13px;
+  }
+
+  .memory-caption {
+    font-size: 12px;
+  }
+
+  .glass-card {
+    padding: 22px;
+  }
+
+  .certificate {
+    padding: 20px;
+  }
+
+  .gift-box {
+    transform: scale(.9);
+  }
+
+  .cake-cut-stage {
+    padding: 14px 8px;
+  }
+
+  .cutting-board {
+    height: 220px;
+  }
+
+  .cut-cake {
+    transform: translateX(-50%) scale(.85);
+    transform-origin: top center;
+  }
+
+  .cut-cake.sliced {
+    transform: translateX(calc(-50% - 12px)) scale(.85);
+  }
+
+  .scratch-grid {
+    gap: 12px;
+  }
+
+  .scratch-card {
+    min-height: 210px;
+    padding: 8px;
+  }
+
+  .teddy-reveal {
+    min-height: 190px;
+  }
+
+  .teddy-row {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  .teddy-reveal p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .memory-gallery {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .memory-card img {
+    height: 220px;
+  }
+
+  .scratch-grid {
+    gap: 10px;
+  }
+
+  .scratch-card {
+    min-height: 200px;
+    padding: 6px;
+  }
+
+  .teddy-reveal {
+    min-height: 185px;
+    padding: 8px 4px;
+  }
+
+  .teddy-row {
+    font-size: 21px;
+  }
+}
+/* Centre the secret box below the memory jar */
+.secret-card {
+  display: block;
+  width: min(540px, 100%);
+  margin: 25px auto !important;
+  float: none;
+  text-align: center;
+}
+.fortune-box {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 28px 20px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 10px 30px rgba(180,100,150,0.15);
+}
+
+.fortune-title {
+  font-size: 23px;
+  font-weight: 700;
+  color: #a34c79;
+}
+
+.fortune-cookie {
+  border: none;
+  background: transparent;
+  font-size: 85px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.fortune-cookie:hover {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+.fortune-cookie.cracked {
+  animation: cookieCrack 0.6s ease forwards;
+}
+
+@keyframes cookieCrack {
+  0% { transform: scale(1); }
+  50% { transform: rotate(-20deg) scale(1.3); }
+  100% { transform: rotate(15deg) scale(0.7); opacity: 0.3; }
+}
+
+.fortune-hint {
+  color: #a34c79;
+  font-size: 14px;
+}
+
+.fortune-message {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.8);
+  text-align: left;
+  line-height: 1.9;
+  animation: fortuneAppear 0.8s ease;
+}
+
+.fortune-message h3 {
+  text-align: center;
+  color: #a34c79;
+}
+
+@keyframes fortuneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Center all teddy scratch cards vertically */
+.teddy-scratch-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto !important;
+    gap: 18px;
+}
+
+.teddy-scratch-grid .scratch-card {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto !important;
+}
